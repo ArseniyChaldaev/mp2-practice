@@ -177,8 +177,7 @@ TEST(TDynamicVector, can_add_scalar_to_vector)
 	exp[0] = 5;
 	exp[1] = 6;
 
-	TDynamicVector<int> result = a + 5; // todo exp
-	EXPECT_EQ(result, exp);
+	EXPECT_EQ(a + 5, exp);
 }
 
 TEST(TDynamicVector, can_subtract_scalar_from_vector)
@@ -187,10 +186,12 @@ TEST(TDynamicVector, can_subtract_scalar_from_vector)
 	a[0] = 0;
 	a[1] = 1;
 
-	a = a - 5;
+	TDynamicVector<int> exp(2);
+	exp[0] = -5;
+	exp[1] = -4;
 
-	EXPECT_EQ(a[0], -5);
-	EXPECT_EQ(a[1], -4);
+
+	EXPECT_EQ(a - 5, exp);
 }
 
 TEST(TDynamicVector, can_multiply_scalar_by_vector)
@@ -199,10 +200,11 @@ TEST(TDynamicVector, can_multiply_scalar_by_vector)
 	a[0] = 0;
 	a[1] = 2;
 
-	a = a * 5;
+	TDynamicVector<int> exp(2);
+	exp[0] = 0;
+	exp[1] = 10;
 
-	EXPECT_EQ(a[0], 0);
-	EXPECT_EQ(a[1], 10);
+	EXPECT_EQ(a * 5, exp);
 }
 
 TEST(TDynamicVector, can_add_vectors_with_equal_size)
@@ -215,10 +217,11 @@ TEST(TDynamicVector, can_add_vectors_with_equal_size)
 	b[0] = 3;
 	b[1] = 4;
 
-	TDynamicVector<int> c = a + b;
+	TDynamicVector<int> exp(2);
+	exp[0] = 3;
+	exp[1] = 5;
 
-	EXPECT_EQ(c[0], 3);
-	EXPECT_EQ(c[1], 5);
+	EXPECT_EQ(a + b, exp);
 }
 
 TEST(TDynamicVector, cant_add_vectors_with_not_equal_size)
@@ -239,17 +242,22 @@ TEST(TDynamicVector, can_subtract_vectors_with_equal_size)
 {
 	TDynamicVector<int> a(2);
 	TDynamicVector<int> b(2);
-	a[0] = 0;
-	a[1] = 1;
+	a[0] = 5;
+	a[1] = 3;
 
-	b[0] = 3;
+
+	b[0] = 2;
 	b[1] = 4;
 
-	TDynamicVector<int> c = a - b;
+	TDynamicVector<int> exp(2);
+	exp[0] = 3;
+	exp[1] = -1;
 
-	EXPECT_EQ(c[0], -3);
-	EXPECT_EQ(c[1], -3);
+
+	EXPECT_EQ(a - b, exp);
 }
+
+
 
 TEST(TDynamicVector, cant_subtract_vectors_with_not_equal_size)
 {
@@ -275,9 +283,7 @@ TEST(TDynamicVector, can_multiply_vectors_with_equal_size)
 	b[0] = 1;
 	b[1] = 3;
 
-	int c = a * b;
-
-	EXPECT_EQ(c, 21);
+	EXPECT_EQ(a * b, 21);
 }
 
 TEST(TDynamicVector, cant_multiply_vectors_with_not_equal_size)
@@ -311,7 +317,10 @@ TEST(TDynamicVector, move_constructor_transfers_elements)
 
 	arr[0] = 100;
 
-	EXPECT_EQ(a[0], 10);
-	EXPECT_EQ(a[1], 25);
-	EXPECT_EQ(a[2], 187);
+	TDynamicVector<int> exp(3);
+	exp[0] = 10;
+	exp[1] = 25;
+	exp[2] = 187;
+
+	EXPECT_EQ(a, exp);
 }

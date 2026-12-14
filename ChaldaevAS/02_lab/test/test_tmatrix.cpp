@@ -65,18 +65,18 @@ TEST(TDynamicMatrix, can_set_and_get_element)
 	EXPECT_EQ(m1[0][1], 2);
 }
 
-TEST(TDynamicMatrix, throws_when_set_element_with_negative_index)
+TEST(TDynamicVector, at_throws_for_negative_index)
 {
-	TDynamicMatrix<int> m1(2);
-	
-	EXPECT_ANY_THROW(m1[-1][0]);
+	TDynamicVector<int> v(4);
+
+	ASSERT_ANY_THROW(v.at(-1));
 }
 
-TEST(TDynamicMatrix, throws_when_set_element_with_too_large_index)
+TEST(TDynamicVector, at_throws_when_index_equals_size)
 {
-	TDynamicMatrix<int> m1(2);
+	TDynamicVector<int> v(4);
 
-	EXPECT_ANY_THROW(m1[1][1]);
+	ASSERT_ANY_THROW(v.at(4));
 }
 
 TEST(TDynamicMatrix, can_assign_matrix_to_itself)
@@ -190,8 +190,7 @@ TEST(TDynamicMatrix, can_add_matrices_with_equal_size)
 	exp[0][1] = 5;
 	exp[1][0] = 7;
 
-	TDynamicMatrix<int> result = m1 + m2; // ttodo exp, compare matrices
-	EXPECT_EQ(result, exp);
+	EXPECT_EQ(m1 + m2, exp);
 }
 
 TEST(TDynamicMatrix, cant_add_matrices_with_not_equal_size)
@@ -226,8 +225,7 @@ TEST(TDynamicMatrix, can_subtract_matrices_with_equal_size)
 	exp[0][1] = -1;
 	exp[1][0] = -1;
 
-	TDynamicMatrix<int> result = m1 - m2; // todo
-	EXPECT_EQ(result, exp);
+	EXPECT_EQ(m1 - m2, exp);
 }
 
 TEST(TDynamicMatrix, cant_subtract_matrixes_with_not_equal_size)
@@ -258,8 +256,7 @@ TEST(TDynamicMatrix, can_matrix_multiplication_by_a_scalar) {
 	exp[0][1] = 6;
 	exp[1][0] = 9;
 
-	TDynamicMatrix<int> result = m1 * s; // todo
-	EXPECT_EQ(result, exp);
+	EXPECT_EQ(m1 * s, exp);
 }
 
 TEST(TDynamicMatrix, can_matrix_multiplication_matrix) {
@@ -279,8 +276,7 @@ TEST(TDynamicMatrix, can_matrix_multiplication_matrix) {
 	exp[0][1] = 11;
 	exp[1][0] = 12;
 
-	TDynamicMatrix<int> result = m1 * m2; // todo
-	EXPECT_EQ(result, exp);
+	EXPECT_EQ(m1 * m2, exp);
 }
 
 TEST(TDynamicMatrix, can_vector_multiplication_a_matrix) {
@@ -298,6 +294,5 @@ TEST(TDynamicMatrix, can_vector_multiplication_a_matrix) {
 	exp[0] = 8;
 	exp[1] = 9;
 
-	TDynamicVector<int> result = m * v; // todo
-	EXPECT_EQ(result, exp);
+	EXPECT_EQ(m * v, exp);
 }
